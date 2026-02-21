@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Notes — Home</title>
+    <meta name="description" content="Your futuristic AI-powered voice notes dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+    <canvas id="starfield"></canvas>
+    <div class="volumetric-light light-1"></div>
+    <div class="volumetric-light light-2"></div>
+    <div class="volumetric-light light-3"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="app-container">
+
+        <!-- Home Header -->
+        <header class="home-header">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" stroke="url(#hGrad)" stroke-width="2" fill="none"
+                            opacity="0.5" />
+                        <circle cx="24" cy="24" r="12" stroke="url(#hGrad)" stroke-width="1.5" fill="none"
+                            opacity="0.3" />
+                        <rect x="20" y="14" width="8" height="14" rx="4" fill="url(#hGrad)" opacity="0.9" />
+                        <path d="M16 26 C16 32 20 36 24 36 C28 36 32 32 32 26" stroke="url(#hGrad)" stroke-width="2"
+                            fill="none" />
+                        <line x1="24" y1="36" x2="24" y2="40" stroke="url(#hGrad)" stroke-width="2" />
+                        <line x1="20" y1="40" x2="28" y2="40" stroke="url(#hGrad)" stroke-width="2" />
+                        <defs>
+                            <linearGradient id="hGrad" x1="0" y1="0" x2="48" y2="48">
+                                <stop offset="0%" stop-color="#00f0ff" />
+                                <stop offset="100%" stop-color="#b026ff" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>ANTI-GRAVITY</h1>
+                    <span class="logo-subtitle">VOICE • NOTES • AI</span>
+                </div>
+            </div>
+            <div class="home-header-right">
+                <div class="user-pill" id="userPill">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <span class="user-name" id="userName">Agent</span>
+                </div>
+                <button class="icon-btn" id="logoutBtn" title="Logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <polyline points="16,17 21,12 16,7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Welcome Hero -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2 class="hero-greeting" id="heroGreeting">WELCOME BACK</h2>
+                <p class="hero-tagline">Your voice. Transcribed. Summarized. Elevated.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card glass-card">
+                    <div class="stat-value" id="statNotes">0</div>
+                    <div class="stat-label">NOTES</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-value" id="statWords">0</div>
+                    <div class="stat-label">TOTAL WORDS</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-value" id="statTime">0m</div>
+                    <div class="stat-label">RECORDED</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions Grid -->
+        <section class="actions-section">
+            <h3 class="section-title-sm">QUICK ACTIONS</h3>
+            <div class="actions-grid">
+                <!-- Record New Note -->
+                <a href="index.html" class="action-card glass-card" id="actionRecord">
+                    <div class="action-icon-wrap blue">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                            <path
+                                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                        </svg>
+                    </div>
+                    <div class="action-text">
+                        <span class="action-title">NEW RECORDING</span>
+                        <span class="action-desc">Capture voice & transcribe in real-time</span>
+                    </div>
+                    <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12,5 19,12 12,19" />
+                    </svg>
+                </a>
+
+                <!-- View All Notes -->
+                <a href="index.html#savedNotesSection" class="action-card glass-card" id="actionNotes">
+                    <div class="action-icon-wrap purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <polyline points="14,2 14,8 20,8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10,9 9,9 8,9" />
+                        </svg>
+                    </div>
+                    <div class="action-text">
+                        <span class="action-title">MY NOTES</span>
+                        <span class="action-desc">Browse & manage all saved notes</span>
+                    </div>
+                    <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12,5 19,12 12,19" />
+                    </svg>
+                </a>
+
+                <!-- AI Dashboard Tile -->
+                <div class="action-card glass-card" id="actionAI">
+                    <div class="action-icon-wrap pink">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon
+                                points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                        </svg>
+                    </div>
+                    <div class="action-text">
+                        <span class="action-title">AI INSIGHTS</span>
+                        <span class="action-desc">Smart summaries & keyword extraction</span>
+                    </div>
+                    <span class="action-badge">BUILT-IN</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Notes Preview -->
+        <section class="recent-section">
+            <div class="section-header">
+                <h3 class="section-title-sm">RECENT NOTES</h3>
+                <a href="index.html#savedNotesSection" class="form-link glow-link">VIEW ALL →</a>
+            </div>
+            <div class="recent-grid" id="recentGrid">
+                <div class="empty-recent" id="emptyRecent">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"
+                        opacity="0.3">
+                        <rect x="8" y="4" width="48" height="56" rx="4" />
+                        <line x1="16" y1="16" x2="48" y2="16" />
+                        <line x1="16" y1="24" x2="40" y2="24" />
+                        <line x1="16" y1="32" x2="44" y2="32" />
+                    </svg>
+                    <span>No notes yet. Start your first recording!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="home-footer">
+            <span>ANTI-GRAVITY NOTES v1.0</span>
+            <span>•</span>
+            <span>POWERED BY WEB SPEECH API</span>
+        </footer>
+    </div>
+
+    <div class="toast hidden" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="home.js"></script>
+</body>
+
+</html>

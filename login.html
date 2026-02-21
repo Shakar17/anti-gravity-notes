@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Notes — Login</title>
+    <meta name="description" content="Sign in to Anti-Gravity Notes, your futuristic voice-to-text notes companion.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+    <canvas id="starfield"></canvas>
+    <div class="volumetric-light light-1"></div>
+    <div class="volumetric-light light-2"></div>
+    <div class="volumetric-light light-3"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="page-center">
+        <!-- Login Card -->
+        <div class="auth-card glass-card">
+            <!-- Logo -->
+            <div class="auth-logo">
+                <div class="logo-orb">
+                    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="36" stroke="url(#loginGrad)" stroke-width="1.5" fill="none"
+                            opacity="0.4" />
+                        <circle cx="40" cy="40" r="24" stroke="url(#loginGrad)" stroke-width="1" fill="none"
+                            opacity="0.25" />
+                        <circle cx="40" cy="40" r="12" stroke="url(#loginGrad)" stroke-width="0.8" fill="none"
+                            opacity="0.2" />
+                        <rect x="34" y="24" width="12" height="20" rx="6" fill="url(#loginGrad)" opacity="0.9" />
+                        <path d="M28 42 C28 50 33 56 40 56 C47 56 52 50 52 42" stroke="url(#loginGrad)"
+                            stroke-width="2.5" fill="none" />
+                        <line x1="40" y1="56" x2="40" y2="62" stroke="url(#loginGrad)" stroke-width="2.5" />
+                        <line x1="34" y1="62" x2="46" y2="62" stroke="url(#loginGrad)" stroke-width="2.5" />
+                        <defs>
+                            <linearGradient id="loginGrad" x1="0" y1="0" x2="80" y2="80">
+                                <stop offset="0%" stop-color="#00f0ff" />
+                                <stop offset="100%" stop-color="#b026ff" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="auth-title">ANTI-GRAVITY</h1>
+                <p class="auth-subtitle">VOICE • NOTES • AI</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <label class="form-label" for="loginUser">USERNAME</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" id="loginUser" class="form-input" placeholder="Enter your username" required
+                            autofocus>
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPass">PASSWORD</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0110 0v4" />
+                        </svg>
+                        <input type="password" id="loginPass" class="form-input" placeholder="Enter your password"
+                            required>
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkbox-custom"></span>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="form-link" id="forgotLink">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="auth-submit" id="loginBtn">
+                    <span class="btn-text">INITIALIZE SESSION</span>
+                    <span class="btn-loader hidden" id="loginLoader">
+                        <span class="loader-dot"></span>
+                        <span class="loader-dot"></span>
+                        <span class="loader-dot"></span>
+                    </span>
+                </button>
+
+                <div class="auth-error hidden" id="loginError">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="15" y1="9" x2="9" y2="15" />
+                        <line x1="9" y1="9" x2="15" y2="15" />
+                    </svg>
+                    <span id="loginErrorMsg">Authentication failed</span>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <!-- Sign Up Link -->
+            <div class="auth-switch">
+                <span>New to Anti-Gravity?</span>
+                <a href="signup.html" class="form-link glow-link">Create Account</a>
+            </div>
+        </div>
+
+        <!-- Decorative Scanner Line -->
+        <div class="scanner-line"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

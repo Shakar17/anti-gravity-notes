@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Notes — Voice-to-Text</title>
+    <meta name="description"
+        content="Futuristic anti-gravity voice-to-text notes app with AI summarization, real-time transcription, and cyberpunk aesthetics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+    <!-- Starfield Background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Volumetric Light Overlays -->
+    <div class="volumetric-light light-1"></div>
+    <div class="volumetric-light light-2"></div>
+    <div class="volumetric-light light-3"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-group">
+                <a href="home.html" class="logo-icon" style="text-decoration:none">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" stroke="url(#logoGrad)" stroke-width="2" fill="none"
+                            opacity="0.5" />
+                        <circle cx="24" cy="24" r="12" stroke="url(#logoGrad)" stroke-width="1.5" fill="none"
+                            opacity="0.3" />
+                        <path d="M24 8 L24 40" stroke="url(#logoGrad)" stroke-width="1" opacity="0.3" />
+                        <path d="M8 24 L40 24" stroke="url(#logoGrad)" stroke-width="1" opacity="0.3" />
+                        <rect x="20" y="14" width="8" height="14" rx="4" fill="url(#logoGrad)" opacity="0.9" />
+                        <path d="M16 26 C16 32 20 36 24 36 C28 36 32 32 32 26" stroke="url(#logoGrad)" stroke-width="2"
+                            fill="none" />
+                        <line x1="24" y1="36" x2="24" y2="40" stroke="url(#logoGrad)" stroke-width="2" />
+                        <line x1="20" y1="40" x2="28" y2="40" stroke="url(#logoGrad)" stroke-width="2" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
+                                <stop offset="0%" stop-color="#00f0ff" />
+                                <stop offset="100%" stop-color="#b026ff" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </a>
+                <div class="logo-text">
+                    <h1>ANTI-GRAVITY</h1>
+                    <span class="logo-subtitle">VOICE • NOTES • AI</span>
+                </div>
+            </div>
+            <div class="home-header-right">
+                <div class="header-status">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span class="status-text" id="statusText">STANDBY</span>
+                </div>
+                <a href="home.html" class="icon-btn" title="Home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                        <polyline points="9,22 9,12 15,12 15,22" />
+                    </svg>
+                </a>
+                <button class="icon-btn" id="logoutBtn" title="Logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <polyline points="16,17 21,12 16,7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <main class="main-grid">
+
+            <!-- LEFT COLUMN: Mic + Waveform -->
+            <section class="glass-card mic-panel" id="micPanel">
+                <div class="card-header">
+                    <span class="card-label">VOICE CAPTURE</span>
+                    <span class="card-badge" id="durationBadge">00:00</span>
+                </div>
+
+                <!-- Mic Button -->
+                <div class="mic-container">
+                    <div class="mic-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                    <button class="mic-button" id="micButton" aria-label="Start recording">
+                        <svg class="mic-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                            <path
+                                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                        </svg>
+                        <svg class="stop-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12" rx="2" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Waveform Canvas -->
+                <div class="waveform-container">
+                    <canvas id="waveformCanvas"></canvas>
+                    <div class="waveform-glow"></div>
+                </div>
+
+                <p class="mic-hint" id="micHint">Tap the holographic mic to begin capture</p>
+            </section>
+
+            <!-- RIGHT COLUMN: Transcription + Summary -->
+            <div class="right-column">
+
+                <!-- Transcription Panel -->
+                <section class="glass-card transcription-panel" id="transcriptionPanel">
+                    <div class="card-header">
+                        <span class="card-label">LIVE TRANSCRIPTION</span>
+                        <div class="card-actions">
+                            <button class="icon-btn" id="copyBtn" title="Copy text" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                                </svg>
+                            </button>
+                            <button class="icon-btn" id="clearBtn" title="Clear text" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="transcription-area" id="transcriptionArea">
+                        <div class="placeholder-text" id="placeholderText">
+                            <span class="placeholder-icon">⟐</span>
+                            <span>Transcription will appear here in real-time...</span>
+                        </div>
+                        <div class="transcript-content" id="transcriptContent"></div>
+                        <span class="typing-cursor hidden" id="typingCursor">|</span>
+                    </div>
+                    <div class="transcription-footer">
+                        <span class="word-count" id="wordCount">0 words</span>
+                        <button class="save-btn" id="saveNoteBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                                height="16">
+                                <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                                <polyline points="17,21 17,13 7,13 7,21" />
+                                <polyline points="7,3 7,8 15,8" />
+                            </svg>
+                            SAVE NOTE
+                        </button>
+                    </div>
+                </section>
+
+                <!-- AI Summary Panel -->
+                <section class="glass-card summary-panel" id="summaryPanel">
+                    <div class="card-header">
+                        <span class="card-label">
+                            <span class="ai-badge">AI</span>
+                            SUMMARIZATION
+                        </span>
+                        <button class="icon-btn" id="regenerateSummaryBtn" title="Regenerate summary" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23,4 23,10 17,10" />
+                                <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="summary-content" id="summaryContent">
+                        <div class="summary-placeholder">
+                            <div class="ai-orb">
+                                <div class="orb-core"></div>
+                                <div class="orb-ring"></div>
+                            </div>
+                            <span>AI summary will generate automatically after transcription</span>
+                        </div>
+                    </div>
+                    <div class="keywords-bar hidden" id="keywordsBar">
+                        <span class="keywords-label">KEYWORDS</span>
+                        <div class="keywords-list" id="keywordsList"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Saved Notes Section -->
+        <section class="saved-notes-section" id="savedNotesSection">
+            <div class="section-header">
+                <h2 class="section-title">SAVED NOTES</h2>
+                <span class="note-count" id="noteCount">0 notes</span>
+            </div>
+            <div class="notes-grid" id="notesGrid">
+                <div class="empty-notes" id="emptyNotes">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"
+                        opacity="0.3">
+                        <rect x="8" y="4" width="48" height="56" rx="4" />
+                        <line x1="16" y1="16" x2="48" y2="16" />
+                        <line x1="16" y1="24" x2="40" y2="24" />
+                        <line x1="16" y1="32" x2="44" y2="32" />
+                        <line x1="16" y1="40" x2="36" y2="40" />
+                    </svg>
+                    <span>No saved notes yet. Record your first voice note!</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Note Detail Modal -->
+    <div class="modal-overlay hidden" id="noteModal">
+        <div class="glass-card modal-card">
+            <div class="card-header">
+                <span class="card-label" id="modalTitle">NOTE DETAILS</span>
+                <button class="icon-btn" id="closeModalBtn" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-transcript" id="modalTranscript"></div>
+                <div class="modal-summary" id="modalSummary"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="icon-btn text-btn" id="modalCopyBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                    </svg>
+                    COPY
+                </button>
+                <button class="icon-btn text-btn" id="modalDownloadBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="7,10 12,15 17,10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    DOWNLOAD
+                </button>
+                <button class="icon-btn text-btn danger" id="modalDeleteBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" />
+                    </svg>
+                    DELETE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
